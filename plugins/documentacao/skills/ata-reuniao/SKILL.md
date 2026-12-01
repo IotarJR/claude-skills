@@ -20,13 +20,13 @@ antes de escrever o `.md`. O modelo de referência está em `<SKILL_DIR>/modelo.
    - decisões: o que foi **acordado** (concordância explícita ou ninguém se opôs a uma proposta clara);
    - ações: quem ficou de fazer o quê, e prazo **só se foi dito**. Veja "Como identificar ações" abaixo;
    - pontos em aberto: o que foi discutido e ficou sem decisão;
-   - para cada decisão e ação, anote o **minuto da fala** que a sustenta (ex.: `47:01`).
-     Se a transcrição não tiver marcação de tempo, use `—`.
+   - para cada decisão e ação, localize a **fala que a sustenta**. Isso é só para conferência:
+     o minuto **não vai para o documento**.
 3. **Escrever** `ata-AAAA-MM-DD-<assunto-curto>.md` na mesma pasta da transcrição, salvo se o usuário
    indicar outra, seguindo o modelo.
 4. **Verificar:** rode `node "<MOTOR>/render-doc.mjs" <ata.md> --verificar` e corrija os avisos que não forem `[?…]`.
 5. **Revisão do usuário:** informe o caminho do `.md` e liste **todas as marcas `[?…]`** em uma lista curta,
-   cada uma com a sua sugestão. Pergunte se pode corrigir e gerar o PDF.
+   cada uma com a sua sugestão e, nas ações inferidas, o minuto da fala relacionada (só na conversa, não no documento). Pergunte se pode corrigir e gerar o PDF.
 6. **Gerar o PDF** depois da confirmação: aplique as respostas, remova as marcas e rode
    `node "<MOTOR>/render-doc.mjs" <ata.md> --estrito`. Abra o PDF com Read e confira o layout.
    Se o usuário pedir para gerar sem revisar, rode sem `--estrito` e avise que as marcas aparecem
@@ -45,10 +45,9 @@ Seções, nesta ordem. Omita uma seção só se ela realmente não tiver conteú
 1. `## Contexto`: 1 ou 2 parágrafos sobre por que a reunião aconteceu e o ponto de partida.
 2. `## Resumo da discussão`: um `###` por tema, com 2 a 5 tópicos cada. Registre quem defendeu o quê
    quando houver posições diferentes.
-3. `## Decisões`: tabela `| # | Decisão | Observação | Origem |`, com IDs D1, D2… e a coluna Origem alinhada à direita (`---:`).
-4. `## Ações`: tabela `| # | Ação | Responsável | Prazo | Origem |`, com Origem alinhada à direita. Sem prazo dito,
-   use `{{pendente:A definir}}`. Liste primeiro as ações explícitas e depois as inferidas.
-   Se o usuário não quiser a coluna Origem no documento do cliente, remova-a só depois da revisão.
+3. `## Decisões`: tabela `| # | Decisão | Observação |`, com IDs D1, D2…
+4. `## Ações`: tabela `| # | Ação | Responsável | Prazo |`. Sem prazo dito, use `{{pendente:A definir}}`.
+   Liste primeiro as ações explícitas e depois as inferidas. Não inclua marcação de tempo nas tabelas.
 5. `## Pontos em aberto`: lista.
 6. `## Próxima reunião`: só se foi marcada ou combinada.
 

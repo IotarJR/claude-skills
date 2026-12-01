@@ -14,23 +14,25 @@ rodape: [Portal do Cliente — Situação da fase 2, "Atualizado em 20/11/2026"]
 ## Visão geral
 
 ```cards
-- { rotulo: Itens concluídos, valor: 2, unidade: de 4, destaque: true }
-- { rotulo: Horas concluídas, valor: 56, unidade: h }
+- { rotulo: Aguardando aceite, valor: 2, unidade: de 4, destaque: true }
+- { rotulo: Não iniciados, valor: 2, unidade: de 4 }
+- { rotulo: Horas implementadas, valor: 56, unidade: h }
 - { rotulo: Horas a executar, valor: 32, unidade: h }
-- { rotulo: Aguardando aceite, valor: 2, unidade: itens }
 ```
 
 Base: documentos do projeto e testes em homologação até 20/11/2026.
 
 ## Situação por item
 
-| Item | Escopo | Horas | Situação | Principal bloqueio ou decisão |
+| Item | Escopo | Horas | Situação | Observação |
 |---|---|---:|---|---|
-| F1 | Lista de faturas | 24h | {{ok:Entregue}} {{pendente:Aguarda aceite}} | — |
-| F2 | Segunda via | 32h | {{ok:Entregue}} {{pendente:Aguarda aceite}} | — |
+| F1 | Lista de faturas | 24h | {{ok:Aguardando aceite}} | — |
+| F2 | Segunda via | 32h | {{ok:Aguardando aceite}} | Falta o teste automatizado do cálculo de juros |
 | F3 | Notificações | 16h | {{pendente:Não iniciado}} | Texto do e-mail a aprovar pelo financeiro |
-| F4 | Baixa automática | 16h | {{pendente:Não iniciado}} {{erro:Bloqueado}} | Arquivo de retorno do banco não recebido |
+| F4 | Baixa automática | 16h | {{erro:Bloqueado}} | Arquivo de retorno do banco não recebido |
 | Total | | 88h | | |
+
+*Aguardando aceite: implementação concluída, pendente de validação do cliente.*
 
 ## Achados que merecem atenção
 

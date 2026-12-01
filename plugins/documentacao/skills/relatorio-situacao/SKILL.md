@@ -25,16 +25,23 @@ O motor e o formato estão em `<SKILL_DIR>/../../motor/FORMATO.md`. Leia esse ar
 Front matter: `tipo: situacao`, `kicker: Relatório de situação · <Projeto>`, `titulo`, `subtitulo` (uma frase de para quê),
 `meta` = Preparado para, Preparado por, Análise, Atualização.
 
-1. `## Visão geral`: `cards` com os itens concluídos (destaque, `unidade: de N`), as horas concluídas, as horas
-   a executar e os itens aguardando aceite. Depois, 1 linha dizendo em que se baseia a análise.
-2. `## Situação por item`: tabela `| Item | Escopo | Horas | Situação | Principal bloqueio ou decisão |`,
-   com horas alinhadas à direita e linha `Total`. Na situação, use **selos**:
-   - `{{ok:Concluído}}` / `{{ok:Entregue}}`
-   - `{{pendente:Aguarda aceite}}`, `{{pendente:Não iniciado}}`, `{{pendente:Aguarda teste}}`
-   - `{{aviso:Provisório}}`, `{{aviso:Atenção}}`
-   - `{{erro:Bloqueado}}`, `{{erro:Estimativa em risco}}`
-   - `{{info:Transferido para A2}}`
-   Um item pode ter dois selos (ex.: Entregue + Aguarda aceite).
+1. `## Visão geral`: `cards` com os itens aguardando aceite (destaque, `unidade: de N`), os itens aceitos
+   (só se houver), as horas implementadas e as horas a executar. Os rótulos dos cards usam o mesmo vocabulário da tabela. Depois, 1 linha dizendo em que se baseia a análise.
+2. `## Situação por item`: tabela `| Item | Escopo | Horas | Situação | Observação |`, com horas alinhadas
+   à direita e linha `Total`. A coluna Situação tem **exatamente um selo por item**, desta lista fechada:
+
+   | Selo | Quando usar |
+   |---|---|
+   | `{{pendente:Não iniciado}}` | nada foi implementado |
+   | `{{info:Em andamento}}` | implementação começou e não terminou |
+   | `{{ok:Aguardando aceite}}` | implementação concluída e entregue, pendente de validação do cliente |
+   | `{{ok:Aceito}}` | o cliente validou |
+   | `{{erro:Bloqueado}}` | **só** se a fonte disser explicitamente que o item está bloqueado |
+
+   Não use sinônimos ("Entregue", "Concluído", "Feito", "Aguarda teste") nem combine selos. Logo abaixo da
+   tabela, inclua a legenda: *"Aguardando aceite: implementação concluída, pendente de validação do cliente."*
+   Tudo o que qualifica o item (teste pendente, estimativa provisória ou em risco, dependência, decisão a
+   tomar) vai para a coluna **Observação**, em texto neutro.
 3. `## Achados que merecem atenção`: lista numerada no formato `**Item — título.** explicação e o que falta`.
 4. `## Ordem sugerida do que resta`: lista numerada.
 5. `## Decisões e autorizações necessárias`: o que depende do cliente. Use `> [!NOTE]` para o que já
@@ -43,7 +50,13 @@ Front matter: `tipo: situacao`, `kicker: Relatório de situação · <Projeto>`,
 ## Regras
 
 - **Fiel à fonte**: não promova nem rebaixe status. Se a fonte for ambígua (ex.: "concluído em código, sem
-  teste"), use dois selos em vez de escolher um.
+  teste"), use o selo do estado principal (Aguardando aceite) e explique a ressalva na Observação.
+- **Contradição entre status e pendência**: se a fonte marca o item como concluído, mas lista implementação
+  ainda faltando (ex.: "concluído; falta implementar as faixas em banco"), **não publique**. Pergunte ao usuário
+  se o item é "Em andamento" ou "Aguardando aceite" (com a parte faltante movida para outro item).
+- **Nenhum selo de alerta** ("Atenção", "Em risco", "Provisório") na tabela, nem que a fonte tenha algo
+  pendente: o documento vai para o cliente, e um destaque desses gera questionamento. Escreva a ressalva
+  na Observação, em tom factual ("falta testar sessão expirada e rede ruim").
 - **Para o cliente**: retire caminhos internos de arquivos (`.docs/A1/...`) e referências que só fazem sentido
   para quem desenvolve. Identificadores que o cliente conhece (A1, VND-01, AD-003) podem ficar.
 - Inconsistências entre documentos (ex.: uma pendência marcada como aberta em um lugar e feita em outro)

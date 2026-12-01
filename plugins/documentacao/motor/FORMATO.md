@@ -67,6 +67,10 @@ css: estilo-extra.css     # opcional, relativo ao .md
 | `{{erro:Bloqueado}}` | bloqueado, em risco, atrasado (vermelho) |
 | `{{info:Transferido para A2}}` | informativo (azul) |
 
+Use selos **só para o que a fonte afirma**. Não crie selos de alerta ("Atenção", "Em risco") por conta própria:
+ressalvas vão em texto, na coluna de observação. Em cada documento, mantenha um vocabulário fechado
+(um termo por estado, sem sinônimos) e no máximo um selo de estado por linha.
+
 ### Marca de dúvida
 
 `[?trecho]` destaca o trecho em amarelo e gera um aviso `a confirmar`. Use em tudo que **não está

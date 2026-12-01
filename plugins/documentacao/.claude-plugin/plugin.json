@@ -1,6 +1,6 @@
 {
   "name": "documentacao",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Documentos de entrega em PDF a partir de Markdown: documentação técnica, ata de reunião, proposta comercial, cronograma, relatório de situação e termo de entrega",
   "author": {
     "name": "IotarJR"

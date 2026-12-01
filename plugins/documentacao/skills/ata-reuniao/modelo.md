@@ -29,18 +29,19 @@ A primeira fase do portal foi liberada em 01/10. A reunião avaliou o uso das du
 
 ## Decisões
 
-| # | Decisão | Observação |
-|---|---|---|
-| D1 | Priorizar o módulo de faturas na segunda fase. | O aplicativo mobile passa para a terceira fase. |
-| D2 | Manter a consulta de pedidos sem mudanças. | Reavaliar após 60 dias de uso. |
+| # | Decisão | Observação | Origem |
+|---|---|---|---:|
+| D1 | Priorizar o módulo de faturas na segunda fase. | O aplicativo mobile passa para a terceira fase. | 31:10 |
+| D2 | Manter a consulta de pedidos sem mudanças. | Reavaliar após 60 dias de uso. | 36:45 |
 
 ## Ações
 
-| # | Ação | Responsável | Prazo |
-|---|---|---|---|
-| 1 | Levantar os tipos de chamado sobre faturas dos últimos 30 dias. | Carla | 18/10/2026 |
-| 2 | Estimar o módulo de faturas. | Bruno | {{pendente:A definir}} |
-| 3 | Enviar a proposta da segunda fase para aprovação da [?diretoria financeira]. | Ana | {{pendente:A definir}} |
+| # | Ação | Responsável | Prazo | Origem |
+|---|---|---|---|---:|
+| 1 | Levantar os tipos de chamado sobre faturas dos últimos 30 dias. | Carla | 18/10/2026 | 33:20 |
+| 2 | Estimar o módulo de faturas. | Bruno | {{pendente:A definir}} | 40:05 |
+| 3 | Enviar a proposta da segunda fase para aprovação da [?diretoria financeira]. | Ana | {{pendente:A definir}} | 42:30 |
+| 4 | Revisar o texto da tela de login. | [?Bruno — inferido, ninguém assumiu na reunião] | {{pendente:A definir}} | 12:40 |
 
 ## Pontos em aberto
 

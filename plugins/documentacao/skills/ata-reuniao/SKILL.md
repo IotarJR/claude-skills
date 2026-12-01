@@ -18,8 +18,10 @@ antes de escrever o `.md`. O modelo de referência está em `<SKILL_DIR>/modelo.
    - data e horário: compare o cabeçalho com o nome do arquivo e com o que foi dito. Se houver conflito,
      marque com `[?…]`;
    - decisões: o que foi **acordado** (concordância explícita ou ninguém se opôs a uma proposta clara);
-   - ações: quem ficou de fazer o quê, e prazo **só se foi dito**;
-   - pontos em aberto: o que foi discutido e ficou sem decisão.
+   - ações: quem ficou de fazer o quê, e prazo **só se foi dito**. Veja "Como identificar ações" abaixo;
+   - pontos em aberto: o que foi discutido e ficou sem decisão;
+   - para cada decisão e ação, anote o **minuto da fala** que a sustenta (ex.: `47:01`).
+     Se a transcrição não tiver marcação de tempo, use `—`.
 3. **Escrever** `ata-AAAA-MM-DD-<assunto-curto>.md` na mesma pasta da transcrição, salvo se o usuário
    indicar outra, seguindo o modelo.
 4. **Verificar:** rode `node "<MOTOR>/render-doc.mjs" <ata.md> --verificar` e corrija os avisos que não forem `[?…]`.
@@ -43,10 +45,31 @@ Seções, nesta ordem. Omita uma seção só se ela realmente não tiver conteú
 1. `## Contexto`: 1 ou 2 parágrafos sobre por que a reunião aconteceu e o ponto de partida.
 2. `## Resumo da discussão`: um `###` por tema, com 2 a 5 tópicos cada. Registre quem defendeu o quê
    quando houver posições diferentes.
-3. `## Decisões`: tabela `| # | Decisão | Observação |`, com IDs D1, D2…
-4. `## Ações`: tabela `| # | Ação | Responsável | Prazo |`. Sem prazo dito, use `{{pendente:A definir}}`.
+3. `## Decisões`: tabela `| # | Decisão | Observação | Origem |`, com IDs D1, D2… e a coluna Origem alinhada à direita (`---:`).
+4. `## Ações`: tabela `| # | Ação | Responsável | Prazo | Origem |`, com Origem alinhada à direita. Sem prazo dito,
+   use `{{pendente:A definir}}`. Liste primeiro as ações explícitas e depois as inferidas.
+   Se o usuário não quiser a coluna Origem no documento do cliente, remova-a só depois da revisão.
 5. `## Pontos em aberto`: lista.
 6. `## Próxima reunião`: só se foi marcada ou combinada.
+
+## Como identificar ações
+
+Uma ação só entra na ata se houver **fala que a sustente**. Classifique cada uma:
+
+| Tipo | Exemplo de fala | Como registrar |
+|---|---|---|
+| **Compromisso explícito** | "vou estudar isso e amanhã te chamo" | Responsável = quem falou |
+| **Pedido direto aceito** | "Bruno, dimensiona as horas para mim" (sem recusa) | Responsável = quem recebeu o pedido |
+| **Decisão com dono** | "as alterações passam por mim" | Responsável = quem assumiu |
+| **Inferida** | assunto discutido, mas ninguém assumiu | Responsável marcado: `[?Nome — inferido, ninguém assumiu na reunião]` |
+
+- **Resumos automáticos** (Tactiq, Teams Copilot etc.) costumam transformar temas em ações. Toda ação vinda
+  do resumo precisa de uma fala que a confirme; sem isso, ela é **inferida** e deve ser marcada.
+- **Varra a transcrição inteira** atrás de verbos no futuro e no presente com sentido de compromisso ("vou",
+  "vamos", "eu faço", "fica comigo", "te mando", "marco", "chamo"), principalmente nos minutos finais, onde
+  costumam ficar os encaminhamentos.
+- Quando o responsável for uma pessoa citada que não participou, mantenha-a como responsável e, se o nome
+  for incerto, marque com `[?…]`.
 
 ## Regras de redação
 

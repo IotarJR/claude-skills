@@ -8,21 +8,23 @@ description: Converte a documentação Markdown de um projeto em PDF profissiona
 Gera PDFs com acabamento profissional a partir de arquivos `.md`, usando Node.js e o
 Chrome/Edge já instalado na máquina (macOS, Windows ou Linux). Nenhum navegador é baixado.
 
-Os arquivos desta skill ficam no diretório base informado ao carregá-la:
-- `scripts/build-pdf.mjs`: gerador
-- `assets/estilo.css`: estilo do corpo
-- `assets/capa.css`: estilo da capa
+O gerador fica no motor compartilhado do plugin. `<SKILL_DIR>` é o diretório base informado ao
+carregar esta skill, e `<MOTOR>` = `<SKILL_DIR>/../../motor`:
+- `<MOTOR>/build-pdf.mjs`: gerador
+- `<MOTOR>/assets/estilo.css`: estilo do corpo
+- `<MOTOR>/assets/capa.css`: estilo da capa
 
-Nos comandos abaixo, `<SKILL_DIR>` é esse diretório base.
+Esta skill é para **documentação técnica** (vários `.md` → um PDF com capa e sumário). Para ata, proposta,
+cronograma, relatório de situação ou termo de entrega, use as skills específicas do plugin.
 
 ## Fluxo
 
 ### 1. Pré-requisitos (só na primeira vez)
 
 - Confirme que o Node.js 18 ou mais recente está instalado com `node -v`. No macOS, se faltar, sugira `brew install node`.
-- Se `<SKILL_DIR>/scripts/node_modules` não existir, rode:
+- Se `<MOTOR>/node_modules` não existir, rode:
   ```bash
-  npm install --omit=dev --prefix "<SKILL_DIR>/scripts"
+  npm install --omit=dev --prefix "<MOTOR>"
   ```
 - É preciso ter o Google Chrome ou o Microsoft Edge instalado. Se o script não achar nenhum,
   peça ao usuário o caminho do executável e defina `CHROME_PATH`.
@@ -33,7 +35,7 @@ Todas as opções do documento ficam em `pdf.config.json`, na raiz do projeto do
 Ele deve ser versionado junto com o código.
 
 - Se o arquivo **não existir**:
-  1. Crie-o com `node "<SKILL_DIR>/scripts/build-pdf.mjs" --init`, rodando a partir da raiz do projeto.
+  1. Crie-o com `node "<MOTOR>/build-pdf.mjs" --init`, rodando a partir da raiz do projeto.
      O comando já detecta o nome do projeto e a pasta de docs.
   2. Pergunte ao usuário o que ainda não se sabe, de uma vez só: **cliente**, **empresa**, **versão**,
      **logo** (caminho), **cores da marca**, se quer **um PDF único ou um por arquivo** e se há
@@ -72,7 +74,7 @@ Campos do `pdf.config.json` (os caminhos são relativos ao próprio arquivo):
 Rode a partir da raiz do projeto:
 
 ```bash
-node "<SKILL_DIR>/scripts/build-pdf.mjs" --config pdf.config.json
+node "<MOTOR>/build-pdf.mjs" --config pdf.config.json
 ```
 
 O script imprime o navegador usado, os documentos incluídos, o caminho do PDF, o número de
@@ -102,7 +104,7 @@ páginas e uma lista de **avisos** (imagens não encontradas, links locais quebr
 
 - Ajustes visuais por projeto: crie um CSS e aponte em `css`. Exemplos:
   `h1 { font-size: 26pt; }`, `html { font-size: 11pt; }`, `th { background: #000; }`.
-- Mudanças de padrão para todos os projetos: edite `assets/estilo.css` ou `assets/capa.css`
+- Mudanças de padrão para todos os projetos: edite `motor/assets/estilo.css` ou `motor/assets/capa.css`
   no repositório de skills.
 
 ## Problemas comuns

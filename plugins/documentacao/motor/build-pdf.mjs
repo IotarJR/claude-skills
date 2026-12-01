@@ -11,17 +11,17 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { Marked } from "marked";
 import hljs from "highlight.js";
 import puppeteer from "puppeteer-core";
 import { PDFDocument } from "pdf-lib";
+import { encontrarNavegador, ARGS_NAVEGADOR } from "./lib/navegador.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const ASSETS = path.resolve(__dirname, "..", "assets");
+const ASSETS = path.join(__dirname, "assets");
 
 // ---------------------------------------------------------------- configuração
 
@@ -81,42 +81,6 @@ function initConfig(destino) {
   const cfg = { ...CONFIG_PADRAO, projeto: inferirNomeProjeto(cwd), entrada };
   fs.writeFileSync(destino, JSON.stringify(cfg, null, 2) + "\n", "utf8");
   console.log(`Criado ${destino}. Preencha cliente, empresa e logo antes de gerar.`);
-}
-
-// ---------------------------------------------------------------- navegador
-
-function encontrarNavegador() {
-  const env = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
-  if (env && fs.existsSync(env)) return env;
-
-  const candidatos = [];
-  if (process.platform === "win32") {
-    const bases = [process.env["PROGRAMFILES"], process.env["PROGRAMFILES(X86)"], process.env["LOCALAPPDATA"]].filter(Boolean);
-    for (const b of bases) {
-      candidatos.push(path.join(b, "Google", "Chrome", "Application", "chrome.exe"));
-      candidatos.push(path.join(b, "Microsoft", "Edge", "Application", "msedge.exe"));
-    }
-  } else if (process.platform === "darwin") {
-    candidatos.push(
-      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-      "/Applications/Chromium.app/Contents/MacOS/Chromium"
-    );
-  } else {
-    for (const bin of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"]) {
-      try {
-        const p = execSync(`command -v ${bin}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
-        if (p) candidatos.push(p);
-      } catch {}
-    }
-  }
-  const achado = candidatos.find((c) => fs.existsSync(c));
-  if (!achado) {
-    throw new Error(
-      "Nenhum Chrome/Edge encontrado. Instale o Google Chrome ou defina CHROME_PATH com o caminho do executável."
-    );
-  }
-  return achado;
 }
 
 // ---------------------------------------------------------------- markdown
@@ -448,7 +412,7 @@ async function main() {
   const browser = await puppeteer.launch({
     executablePath: navegador,
     headless: true,
-    args: ["--allow-file-access-from-files", "--no-sandbox", "--disable-gpu"],
+    args: ARGS_NAVEGADOR,
   });
 
   const gerados = [];

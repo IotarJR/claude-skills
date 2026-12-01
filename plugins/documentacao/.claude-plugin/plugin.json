@@ -1,7 +1,7 @@
 {
   "name": "documentacao",
-  "version": "1.0.0",
-  "description": "Ferramentas para gerar documentação de entrega: Markdown para PDF com capa, sumário e identidade visual",
+  "version": "2.0.0",
+  "description": "Documentos de entrega em PDF a partir de Markdown: documentação técnica, ata de reunião, proposta comercial, cronograma, relatório de situação e termo de entrega",
   "author": {
     "name": "IotarJR"
   }

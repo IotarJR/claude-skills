@@ -8,7 +8,7 @@
     {
       "name": "documentacao",
       "source": "./plugins/documentacao",
-      "description": "Converte documentação Markdown em PDF profissional para entrega a clientes (capa, sumário, cabeçalho/rodapé, código e Mermaid)"
+      "description": "Documentos de entrega em PDF a partir de Markdown: documentação técnica, ata, proposta comercial, cronograma, relatório de situação e termo de entrega"
     }
   ]
 }

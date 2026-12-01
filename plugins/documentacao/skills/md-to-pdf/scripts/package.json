@@ -1,0 +1,20 @@
+{
+  "name": "md-to-pdf-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gera PDF profissional a partir de Markdown usando o Chrome/Edge já instalado na máquina",
+  "bin": {
+    "md-to-pdf": "build-pdf.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "marked": "^15.0.12",
+    "mermaid": "^11.6.0",
+    "pdf-lib": "^1.17.1",
+    "puppeteer-core": "^24.10.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "iotarjr-skills",
+  "description": "Skills e plugins pessoais para o Claude Code",
+  "owner": {
+    "name": "IotarJR"
+  },
+  "plugins": [
+    {
+      "name": "documentacao",
+      "source": "./plugins/documentacao",
+      "description": "Converte documentação Markdown em PDF profissional para entrega a clientes (capa, sumário, cabeçalho/rodapé, código e Mermaid)"
+    }
+  ]
+}

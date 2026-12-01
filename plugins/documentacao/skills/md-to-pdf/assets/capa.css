@@ -1,0 +1,57 @@
+/* Capa — página única, sem margens, sem cabeçalho/rodapé */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.capa {
+  position: relative;
+  width: 210mm;
+  height: 296.5mm;
+  padding: 28mm 24mm 22mm 34mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 105% -5%, color-mix(in srgb, var(--cor-secundaria) 18%, transparent) 0 38%, transparent 38.2%),
+    #ffffff;
+}
+.capa-faixa {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 12mm;
+  background: linear-gradient(180deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+}
+.capa-topo { display: flex; align-items: center; gap: 6mm; min-height: 18mm; }
+.capa-logo { max-height: 18mm; max-width: 60mm; object-fit: contain; }
+.capa-empresa {
+  font-size: 11pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--cor-primaria);
+}
+.capa-centro { margin-top: auto; margin-bottom: auto; }
+.capa-kicker {
+  font-size: 12pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cor-secundaria); margin-bottom: 6mm;
+}
+.capa-titulo {
+  font-size: 34pt; line-height: 1.12; font-weight: 700; margin: 0 0 10mm 0;
+  color: var(--cor-primaria); max-width: 150mm;
+}
+.capa-titulo::after {
+  content: ""; display: block; width: 28mm; height: 2.2mm; margin-top: 9mm;
+  background: var(--cor-secundaria); border-radius: 1mm;
+}
+.capa-cliente { font-size: 14pt; color: #4b5563; }
+.capa-cliente strong { color: #111827; }
+.capa-meta {
+  display: flex; gap: 14mm; padding-top: 6mm;
+  border-top: 0.4mm solid #e5e7eb;
+}
+.meta-item { display: flex; flex-direction: column; gap: 1.5mm; }
+.meta-rotulo { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af; }
+.meta-valor { font-size: 11pt; font-weight: 600; color: #374151; }
+.capa-confidencial {
+  margin-top: 8mm; font-size: 8.5pt; color: #6b7280; font-style: italic;
+}

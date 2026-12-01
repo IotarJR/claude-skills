@@ -1,0 +1,8 @@
+{
+  "name": "documentacao",
+  "version": "1.0.0",
+  "description": "Ferramentas para gerar documentação de entrega: Markdown para PDF com capa, sumário e identidade visual",
+  "author": {
+    "name": "IotarJR"
+  }
+}
